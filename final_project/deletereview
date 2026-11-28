@@ -1,0 +1,2 @@
+$ curl -s -X DELETE localhost:5001/customer/auth/review/1 -b cookie.txt
+{"message":"Review successfully deleted"}

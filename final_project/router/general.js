@@ -1,3 +1,4 @@
+
 const express = require('express');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
@@ -94,6 +95,43 @@ async function getBooksByTitle(title) {
     );
     return response.data;
 }
+
+
+
+const axios = require('axios');
+const BASE = 'http://localhost:5001';
+
+// All books
+const getAllBooks = async () => {
+  try {
+    const res = await axios.get(`${BASE}/`);
+    console.log(res.data);
+  } catch (e) { console.error(e.message); }
+};
+
+// By ISBN (Promise callbacks)
+const getByISBN = (isbn) => {
+  axios.get(`${BASE}/isbn/${isbn}`)
+    .then(res => console.log(res.data))
+    .catch(e => console.error(e.message));
+};
+
+// By author
+const getByAuthor = async (author) => {
+  try {
+    const res = await axios.get(`${BASE}/author/${encodeURIComponent(author)}`);
+    console.log(res.data);
+  } catch (e) { console.error(e.message); }
+};
+
+// By title
+const getByTitle = async (title) => {
+  try {
+    const res = await axios.get(`${BASE}/title/${encodeURIComponent(title)}`);
+    console.log(res.data);
+  } catch (e) { console.error(e.message); }
+};
+
 
 module.exports.getAllBooks = getAllBooks;
 module.exports.getBookByISBN = getBookByISBN;

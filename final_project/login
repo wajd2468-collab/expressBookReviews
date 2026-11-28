@@ -1,0 +1,2 @@
+$ curl -s -X POST localhost:5001/customer/login -H Content-Type: application/json -d {"username":"wajd","password":"1234"} -c cookie.txt
+{"message":"User successfully logged in"}
